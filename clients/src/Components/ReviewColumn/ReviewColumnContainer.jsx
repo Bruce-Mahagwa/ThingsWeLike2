@@ -10,4 +10,4 @@ const ReviewColumContainer = () => {
     </article>
   )
 }
-export efaul
+export default ReviewColumContainer;
