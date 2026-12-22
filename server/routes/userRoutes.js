@@ -18,9 +18,11 @@ const {
   verifyIsAdmin,
 } = require("../customMiddleware/verifyAuthToken");
 
+router.get("/user/logout", logOutUser);
+router.use(require("../config/db"));
 router.post("/login", loginUser);
 router.post("/register", registerUser);
-router.get("/user/logout", logOutUser);
+
 
 router.use(verifyIsLoggedIn); // checks for login permissions
 

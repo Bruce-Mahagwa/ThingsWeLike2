@@ -19,6 +19,8 @@ app.get("/get-token", (req, res) => {
   }
 });
 
+const ensureDatabase = require("../config/db");
+app.use(["/categories", "/posts", "/spaces"], ensureDatabase);
 app.use("/categories", categoryRoutes);
 app.use("/posts", postRoutes);
 app.use("/spaces", spaceRoutes);

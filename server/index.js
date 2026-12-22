@@ -6,7 +6,6 @@ const cookieParser = require("cookie-parser");
 // const { createServer } = require("http");
 
 // files and functions
-const connectDB = require("./config/db");
 const apiRoutes = require("./routes/apiRoutes");
 const SpaceModel = require("./models/SpaceModel");
 const PostModel = require("./models/PostModel");
@@ -48,8 +47,6 @@ app.use(apiRoutes);
 //   }
 // });
 
-// connect
-connectDB();
 // listen
 // server.listen(process.env.PORT);
 
@@ -118,4 +115,5 @@ connectDB();
 //     console.log(`Socket ${socket.id} disconnected`);
 //   });
 // });
-app.listen(PORT)
+module.exports = app;
+if (require.main === module) app.listen(process.env.PORT || PORT);
